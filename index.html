@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gokul S. — Computer Science Student &amp; Aspiring Software Developer</title>
+  <meta name="description" content="Personal portfolio of Gokul S, a Computer Science and Engineering student at Rajalakshmi Institute of Technology and Software Developer Intern passionate about building practical software solutions.">
+  <meta name="author" content="Gokul S">
+  <meta name="theme-color" content="#F0EDE4">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gokul S. — Software Developer Portfolio">
+  <meta property="og:description" content="Computer Science and Engineering student passionate about building practical software solutions and meaningful digital experiences.">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+  <!-- Typography: Space Grotesk, Inter & Gariant/Gantari Accent -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gantari:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Skip to Main Content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand" aria-label="Gokul's Portfolio Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="18" fill="#F0EDE4"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="16.5" stroke="#004741" stroke-opacity="0.25" stroke-width="2"/>
+            <path d="M40.5 23.5C38.2 21.1 35.1 19.8 31.6 19.8C24.5 19.8 19.2 25.1 19.2 32C19.2 38.9 24.5 44.2 31.6 44.2C37.8 44.2 42.4 40.3 43.4 34.4H32.5V29.8H48.2V32.4C48.2 42.1 41.3 49 31.6 49C21.8 49 14.4 41.6 14.4 32C14.4 22.4 21.8 15 31.6 15C36.6 15 41.1 16.9 44.3 20.1L40.5 23.5Z" fill="url(#navBrandGrad)"/>
+            <defs>
+              <linearGradient id="navBrandGrad" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#004741"/>
+                <stop offset="100%" stop-color="#157F74"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand__text">GOKUL&rsquo;S PORTFOLIO</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active" data-nav-link="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-nav-link="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-nav-link="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-nav-link="projects">Projects</a></li>
+          <li><a href="#experience" class="nav-link" data-nav-link="experience">Experience</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-link="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Header Controls (Theme Toggle + Mobile Menu Toggle) -->
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to dark mode"
+          title="Toggle dark mode"
+        >
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__text theme-toggle__text--light">LIGHT<br>MODE</span>
+            <span class="theme-toggle__text theme-toggle__text--dark">DARK<br>MODE</span>
+
+            <span class="theme-toggle__thumb">
+              <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="4.2" fill="#B6BCC6"/>
+                <path d="M12 2.5V5.2M12 18.8V21.5M2.5 12H5.2M18.8 12H21.5M5.3 5.3L7.2 7.2M16.8 16.8L18.7 18.7M18.7 5.3L16.8 7.2M7.2 16.8L5.3 18.7" stroke="#B6BCC6" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none">
+                <path d="M14.8 16.2A6.2 6.2 0 0 1 8.8 6.4a6.4 6.4 0 1 0 9.6 8.3 6.1 6.1 0 0 1-3.6 1.5Z" fill="#B5BCC6"/>
+                <path d="M17.2 5.2L17.8 6.8L19.4 7.4L17.8 8L17.2 9.6L16.6 8L15 7.4L16.6 6.8L17.2 5.2Z" fill="#B5BCC6"/>
+                <path d="M13.8 4.4L14.2 5.3L15.1 5.7L14.2 6.1L13.8 7L13.4 6.1L12.5 5.7L13.4 5.3L13.8 4.4Z" fill="#B5BCC6"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav class="mobile-menu__nav" aria-label="Mobile Navigation">
+        <ul class="mobile-menu__list">
+          <li><a href="#home" class="mobile-menu__link" data-mobile-link>Home</a></li>
+          <li><a href="#about" class="mobile-menu__link" data-mobile-link>About</a></li>
+          <li><a href="#skills" class="mobile-menu__link" data-mobile-link>Skills</a></li>
+          <li><a href="#projects" class="mobile-menu__link" data-mobile-link>Projects</a></li>
+          <li><a href="#experience" class="mobile-menu__link" data-mobile-link>Experience</a></li>
+          <li><a href="#contact" class="mobile-menu__link" data-mobile-link>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- A. HERO SECTION -->
+    <section class="hero section" id="home" aria-labelledby="hero-heading">
+      <canvas class="hero__wave-canvas" id="hero-wave-canvas" aria-hidden="true"></canvas>
+      <div class="hero__ambient" aria-hidden="true"></div>
+      <div class="container hero__grid hero__grid--centered">
+        <div class="hero__content">
+          <div class="status-pill hero-reveal" style="--delay: 0.05s;">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>Currently pursuing B.E. in Computer Science and Engineering at RIT &rsquo;28</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-heading">
+            <span class="reveal-mask">
+              <span class="reveal-mask__inner hero-reveal" style="--delay: 0.14s;">Hi, I&rsquo;m <span class="hero__name-accent">Gokul!!</span></span>
+            </span>
+          </h1>
+
+          <p class="hero__role hero-reveal" style="--delay: 0.24s;">
+            Computer Science Student <span class="hero__role-sep" aria-hidden="true">|</span> Aspiring Software Developer
+          </p>
+
+          <p class="hero__subtitle hero-reveal" style="--delay: 0.34s;">
+            I&rsquo;m a Computer Science and Engineering student passionate about building practical software solutions and meaningful digital experiences.
+          </p>
+
+          <div class="hero__actions hero-reveal" style="--delay: 0.44s;">
+            <a href="#projects" class="btn btn--primary">
+              <span>View My Work</span>
+              <svg class="btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="assets/Gokul_S_Resume.pdf" download="Gokul_S_Resume.pdf" class="btn btn--secondary" id="download-resume-btn">
+              <svg class="btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <div class="hero__socials hero-reveal" style="--delay: 0.54s;">
+            <a
+              href="https://github.com/Gokulsivakumar-14"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="Gokul S GitHub profile"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/gokul-s-28762632b"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              data-linkedin-link
+              aria-label="Gokul S LinkedIn profile"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. ABOUT ME -->
+    <section class="section about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Introduction</span>
+          <h2 class="section-title" id="about-heading">A Little <span class="accent-word">About Me</span></h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__lead" data-reveal>
+            <p class="about__statement" id="about-statement">
+              Transforming ideas and requirements into practical, intuitive applications through disciplined problem-solving and continuous learning.
+            </p>
+          </div>
+
+          <div class="about__body" data-reveal>
+            <p class="about__text">
+              I&rsquo;m an enthusiastic Computer Science and Engineering student with a strong interest in software development and problem-solving. I enjoy transforming ideas and requirements into practical, intuitive applications. Through academic projects and internship experience, I continue to strengthen my technical knowledge, explore new technologies, and develop my skills as a software developer.
+            </p>
+
+            <div class="qualities-wrap" aria-label="Key Personal Qualities">
+              <span class="quality-pill">Problem-solving mindset</span>
+              <span class="quality-pill">Continuous learning</span>
+              <span class="quality-pill">Team collaboration</span>
+              <span class="quality-pill">Interest in software development</span>
+              <span class="quality-pill">Building user-friendly applications</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. TECHNICAL SKILLS -->
+    <section class="section skills" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Technical Stack</span>
+          <h2 class="section-title" id="skills-heading">Technologies I <span class="accent-word">Work With</span></h2>
+        </div>
+
+        <div class="skills__grid">
+          <!-- Programming Languages -->
+          <article class="skill-card skill-card--span-2" data-reveal>
+            <div class="skill-card__header">
+              <span class="skill-card__index">01</span>
+              <h3 class="skill-card__title">Programming Languages</h3>
+            </div>
+            <ul class="skill-items">
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 2c-3 0-4 1.3-4 3.5V8h4v1H6.5C4.5 9 3 10.5 3 13s1.5 4 3.5 4H8v-2.2C8 12.8 9.6 11.5 11.8 11.5h4.4c1.3 0 2.3-1 2.3-2.3V5.5C18.5 3.3 15.8 2 12 2Z"/>
+                  <path d="M12 22c3 0 4-1.3 4-3.5V16h-4v-1h5.5c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4H16v2.2c0 2-1.6 3.3-3.8 3.3H7.8c-1.3 0-2.3 1-2.3 2.3v3.7C5.5 20.7 8.2 22 12 22Z"/>
+                </svg>
+                <span>Python</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M8 17c-2 .5-3 1.2-3 2 0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5c0-.8-1-1.5-3-2"/>
+                  <path d="M9 13c0-1.5 3-2.5 3-4.5S9.5 5 11 3"/>
+                  <path d="M14 13c0-1.5 2-2.2 2-4"/>
+                  <path d="M7 15h10"/>
+                </svg>
+                <span>Java</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+                  <path d="M15 9.5a4.2 4.2 0 1 0 0 5"/>
+                </svg>
+                <span>C</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Frontend Development -->
+          <article class="skill-card skill-card--span-2" data-reveal>
+            <div class="skill-card__header">
+              <span class="skill-card__index">02</span>
+              <h3 class="skill-card__title">Frontend Development</h3>
+            </div>
+            <ul class="skill-items">
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m4 3 1.6 16.5L12 21.5l6.4-2L20 3H4Z"/>
+                  <path d="M8 8h8l-.5 4H9l.3 3 2.7.8 2.7-.8.2-1.8"/>
+                </svg>
+                <span>HTML</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m4 3 1.6 16.5L12 21.5l6.4-2L20 3H4Z"/>
+                  <path d="M8 8h8l-.4 3.5H10m5.3 0-.5 4.2-2.8.8-2.8-.8-.2-1.7"/>
+                </svg>
+                <span>CSS</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M10 10v5a2 2 0 0 1-2 2H7"/>
+                  <path d="M17 10.5c-.5-.4-1.2-.5-1.9-.3-.8.2-1.3.9-1.1 1.6.2.8 1.1 1.1 2 1.4 1 .3 1.7.9 1.6 1.9-.1 1-1 1.7-2.1 1.7-.9 0-1.7-.3-2.2-.9"/>
+                </svg>
+                <span>JavaScript</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Databases -->
+          <article class="skill-card skill-card--span-2" data-reveal>
+            <div class="skill-card__header">
+              <span class="skill-card__index">03</span>
+              <h3 class="skill-card__title">Databases</h3>
+            </div>
+            <ul class="skill-items">
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="7.5" ry="2.8"/>
+                  <path d="M4.5 5v14c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5"/>
+                  <path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>
+                </svg>
+                <span>MySQL</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M6 17.5 8.5 4l3.5 6.5L15.5 6 18 17.5 12 21l-6-3.5Z"/>
+                </svg>
+                <span>Firebase</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 2.5C9 6.5 7 9.8 7 13.4c0 3 2.1 5.5 5 6.4 2.9-.9 5-3.4 5-6.4C17 9.8 15 6.5 12 2.5Z"/>
+                  <path d="M12 10v11.5"/>
+                </svg>
+                <span>MongoDB</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Frameworks and Technologies -->
+          <article class="skill-card skill-card--span-3" data-reveal>
+            <div class="skill-card__header">
+              <span class="skill-card__index">04</span>
+              <h3 class="skill-card__title">Frameworks &amp; Technologies</h3>
+            </div>
+            <ul class="skill-items">
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/>
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/>
+                  <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+                </svg>
+                <span>MERN Stack</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 2 9 4.5-9 4.5-9-4.5L12 2Z"/>
+                  <path d="m3 12 9 4.5 9-4.5"/>
+                  <path d="m3 17.5 9 4.5 9-4.5"/>
+                </svg>
+                <span>Full Stack</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Development Tools -->
+          <article class="skill-card skill-card--span-3" data-reveal>
+            <div class="skill-card__header">
+              <span class="skill-card__index">05</span>
+              <h3 class="skill-card__title">Development Tools</h3>
+            </div>
+            <ul class="skill-items">
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="7" cy="6" r="2"/>
+                  <circle cx="17" cy="9" r="2"/>
+                  <circle cx="7" cy="18" r="2"/>
+                  <path d="M7 8v8"/>
+                  <path d="M9 6h3a5 5 0 0 1 5 1v0"/>
+                  <path d="M7 16c0-3 10-2 10-5"/>
+                </svg>
+                <span>Git</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/>
+                </svg>
+                <span>GitHub</span>
+              </li>
+              <li class="skill-chip">
+                <svg class="skill-chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M16.5 3.5 21 5.8v12.4l-4.5 2.3L7.8 12l8.7-8.5Z"/>
+                  <path d="m3 8.5 4.8 3.5L3 15.5l1.8 1.5L10 12 4.8 7 3 8.5Z"/>
+                </svg>
+                <span>Visual Studio Code</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. FEATURED PROJECTS -->
+    <section class="section projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="section-eyebrow">Portfolio Showcase</span>
+            <h2 class="section-title" id="projects-heading">My <span class="accent-word">Works</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Some of the projects I&rsquo;ve developed while exploring software engineering and application development.
+          </p>
+        </div>
+
+        <div class="projects__stack">
+          <!-- PROJECT 01 -->
+          <article class="project-card" data-project-id="hospital-management" data-reveal>
+            <div class="project-card__media">
+              <img
+                src="assets/project-hospital.jpg"
+                alt="Hospital Management System illustration"
+                loading="lazy"
+                width="640"
+                height="420"
+              >
+            </div>
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="project-card__number">PROJECT 01</span>
+                <span class="project-card__scope">Management Application</span>
+              </div>
+              <h3 class="project-card__title">Hospital Management System</h3>
+              <p class="project-card__desc">
+                Developed a web-based hospital management system with separate staff and administrator access, designed to organize hospital operations and streamline management activities.
+              </p>
+              <div class="project-card__tags" data-project-tags="hospital-management" hidden></div>
+              <div class="project-card__actions" data-project-actions="hospital-management" hidden></div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 -->
+          <article class="project-card" data-project-id="movieflix" data-reveal>
+            <div class="project-card__media">
+              <img
+                src="assets/project-movieflix.jpg"
+                alt="MovieFlix movie browsing platform preview"
+                loading="lazy"
+                width="640"
+                height="420"
+              >
+            </div>
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="project-card__number">PROJECT 02</span>
+                <span class="project-card__scope">Responsive Platform</span>
+              </div>
+              <h3 class="project-card__title">MovieFlix</h3>
+              <p class="project-card__desc">
+                Developed MovieFlix, a movie browsing platform with trending movies, recommendations, and category-based navigation. Added interactive movie features and a responsive dark-themed interface.
+              </p>
+              <div class="project-card__tags" data-project-tags="movieflix" hidden></div>
+              <div class="project-card__actions" data-project-actions="movieflix" hidden></div>
+            </div>
+          </article>
+
+          <!-- PROJECT 03 -->
+          <article class="project-card" data-project-id="library-management" data-reveal>
+            <div class="project-card__media">
+              <img
+                src="assets/project-library.jpg"
+                alt="Library Management System illustration"
+                loading="lazy"
+                width="640"
+                height="420"
+              >
+            </div>
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="project-card__number">PROJECT 03</span>
+                <span class="project-card__scope">Management Application</span>
+              </div>
+              <h3 class="project-card__title">Library Management System</h3>
+              <p class="project-card__desc">
+                Developed a Library Management System with an admin dashboard to manage books, members, and book transactions. Implemented book search, issue and return operations, and PDF report export with a user-friendly interface.
+              </p>
+              <div class="project-card__tags" data-project-tags="library-management" hidden></div>
+              <div class="project-card__actions" data-project-actions="library-management" hidden></div>
+            </div>
+          </article>
+
+          <!-- PROJECT 04 -->
+          <article class="project-card" data-project-id="brainseg" data-reveal>
+            <div class="project-card__media">
+              <img
+                src="assets/project-brainseg.jpg"
+                alt="BrainSeg brain tumor segmentation application preview"
+                loading="lazy"
+                width="640"
+                height="420"
+              >
+            </div>
+            <div class="project-card__content">
+              <div class="project-card__meta">
+                <span class="project-card__number">PROJECT 04</span>
+                <span class="project-card__scope">Deep Learning Application</span>
+              </div>
+              <h3 class="project-card__title">BrainSeg &ndash; Brain Tumor Segmentation</h3>
+              <p class="project-card__desc">
+                Developed a deep learning-based brain tumor segmentation application using MRI images, applying image processing techniques to identify and segment tumor regions, with a user-friendly interface to visualize the results.
+              </p>
+              <div class="project-card__tags" data-project-tags="brainseg">
+                <span class="project-tag">Deep Learning</span>
+                <span class="project-tag">Image Processing</span>
+                <span class="project-tag">Image Segmentation</span>
+              </div>
+              <div class="project-card__actions" data-project-actions="brainseg" hidden></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. EXPERIENCE & PROFESSIONAL JOURNEY -->
+    <section class="section experience" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <span class="section-eyebrow">Professional Journey</span>
+            <h2 class="section-title" id="experience-heading">Experience &amp; <span class="accent-word">Learning</span></h2>
+          </div>
+          <p class="section-subtitle">
+            Building practical experience through real-world software development environments.
+          </p>
+        </div>
+
+        <ol class="timeline timeline--experience">
+          <!-- EXPERIENCE 01 — ARK CODUX DIGITAL (Current, Reverse Chronological) -->
+          <li class="timeline__item timeline__item--featured" data-reveal>
+            <span class="timeline__marker timeline__marker--active" aria-hidden="true"></span>
+            <article class="exp-card exp-card--current">
+              <div class="exp-card__left">
+                <div class="exp-card__badges">
+                  <span class="badge badge--live">
+                    <span class="badge__dot" aria-hidden="true"></span>
+                    Currently Ongoing
+                  </span>
+                  <span class="badge badge--mode">On-site / Offline Internship</span>
+                </div>
+                <p class="exp-card__company">Ark Codux Digital</p>
+                <h3 class="exp-card__role">Software Developer Intern</h3>
+                <div class="exp-card__meta">
+                  <span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Mount Road, Chennai, India
+                  </span>
+                  <span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6"/>
+                      <line x1="8" y1="2" x2="8" y2="6"/>
+                      <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    3 Months (November 2026 &ndash; February 2027)
+                  </span>
+                </div>
+              </div>
+
+              <div class="exp-card__right">
+                <p class="exp-card__desc">
+                  Currently working as a Software Developer Intern at Ark Codux Digital, gaining hands-on exposure to an in-office software development environment. This experience provides an opportunity to strengthen my technical knowledge, understand professional development workflows, and enhance my practical software development skills.
+                </p>
+              </div>
+            </article>
+          </li>
+
+          <!-- EXPERIENCE 02 — RD INFO TECHNOLOGY -->
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <article class="exp-card">
+              <div class="exp-card__left">
+                <div class="exp-card__badges">
+                  <span class="badge badge--virtual">Virtual Internship</span>
+                </div>
+                <p class="exp-card__company">RD Info Technology</p>
+                <h3 class="exp-card__role">Python Developer Intern</h3>
+                <div class="exp-card__meta">
+                  <span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    Chennai, India
+                  </span>
+                  <span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6"/>
+                      <line x1="8" y1="2" x2="8" y2="6"/>
+                      <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    July 2025 &ndash; August 2025
+                  </span>
+                </div>
+              </div>
+
+              <div class="exp-card__right">
+                <p class="exp-card__desc">
+                  Completed a virtual Python Development Internship at RD Info Technology, where I gained practical exposure to Python programming and software development practices. Strengthened my understanding of programming concepts, improved problem-solving skills, and developed a foundation for building practical software solutions.
+                </p>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- F. EDUCATION -->
+    <section class="section education" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Education</span>
+          <h2 class="section-title" id="education-heading">Academic <span class="accent-word">Background</span></h2>
+        </div>
+
+        <ol class="timeline timeline--education">
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__marker timeline__marker--active" aria-hidden="true"></span>
+            <article class="edu-card">
+              <div class="edu-card__main">
+                <span class="edu-card__period">Expected Graduation: 2028</span>
+                <h3 class="edu-card__institution">Rajalakshmi Institute of Technology</h3>
+                <p class="edu-card__degree">B.E. Computer Science and Engineering &bull; Chennai</p>
+              </div>
+              <div class="edu-card__metric">
+                <span class="edu-card__metric-label">CGPA</span>
+                <span class="edu-card__metric-value">7.90</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <article class="edu-card">
+              <div class="edu-card__main">
+                <span class="edu-card__period">2024</span>
+                <h3 class="edu-card__institution">St. Matthias Anglo Indian Higher Secondary School</h3>
+                <p class="edu-card__degree">Higher Secondary Certificate (HSC)</p>
+              </div>
+              <div class="edu-card__metric">
+                <span class="edu-card__metric-label">Score</span>
+                <span class="edu-card__metric-value">84.33%</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline__item" data-reveal>
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <article class="edu-card">
+              <div class="edu-card__main">
+                <span class="edu-card__period">2022</span>
+                <h3 class="edu-card__institution">St. Matthias Anglo Indian Higher Secondary School</h3>
+                <p class="edu-card__degree">Secondary School Leaving Certificate (SSLC)</p>
+              </div>
+              <div class="edu-card__metric">
+                <span class="edu-card__metric-label">Score</span>
+                <span class="edu-card__metric-value">77.80%</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- G. CERTIFICATIONS & STRENGTHS -->
+    <section class="section certifications" id="certifications" aria-labelledby="certifications-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">Credentials</span>
+          <h2 class="section-title" id="certifications-heading">Certifications &amp; <span class="accent-word">Learning</span></h2>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card" data-reveal>
+            <span class="cert-card__issuer">Simplilearn</span>
+            <h3 class="cert-card__title">Introduction to Java Spring Framework 101</h3>
+          </article>
+
+          <article class="cert-card" data-reveal>
+            <span class="cert-card__issuer">Cisco Networking Academy</span>
+            <h3 class="cert-card__title">Network Addressing &amp; Basic Troubleshooting</h3>
+          </article>
+
+          <article class="cert-card" data-reveal>
+            <span class="cert-card__issuer">IIT Bombay</span>
+            <h3 class="cert-card__title">Python 3.4.3 Training</h3>
+          </article>
+
+          <article class="cert-card" data-reveal>
+            <span class="cert-card__issuer">SoloLearn</span>
+            <h3 class="cert-card__title">Java Intermediate</h3>
+          </article>
+        </div>
+
+        <div class="strengths-panel" data-reveal>
+          <h3 class="strengths-panel__title">Professional Strengths</h3>
+          <div class="strengths-panel__list">
+            <span class="strength-pill">Team Collaboration</span>
+            <span class="strength-pill">Communication</span>
+            <span class="strength-pill">Problem Solving</span>
+            <span class="strength-pill">Analytical Thinking</span>
+            <span class="strength-pill">Adaptability</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. CONTACT SECTION -->
+    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+      <!-- Subtle Editorial Marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
+          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
+          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
+          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
+        </div>
+      </div>
+
+      <div class="container contact__grid">
+        <div class="contact__info" data-reveal>
+          <span class="section-eyebrow">Get in Touch</span>
+          <h2 class="section-title" id="contact-heading">Let&rsquo;s <span class="accent-word">Connect</span></h2>
+          <p class="contact__lead">
+            Have an interesting idea, opportunity, or project in mind? I&rsquo;d love to connect and explore possibilities.
+          </p>
+
+          <dl class="contact-details">
+            <div class="contact-details__item">
+              <dt>Name</dt>
+              <dd>Gokul S</dd>
+            </div>
+            <div class="contact-details__item">
+              <dt>Location</dt>
+              <dd>Chennai, India</dd>
+            </div>
+            <div class="contact-details__item contact-details__item--wide">
+              <dt>Phone</dt>
+              <dd><a href="tel:+919080128109" class="contact-details__link">+91 9080128109</a></dd>
+            </div>
+            <div class="contact-details__item contact-details__item--wide">
+              <dt>Email</dt>
+              <dd><a href="mailto:gokul60714@gmail.com" class="contact-details__link">gokul60714@gmail.com</a></dd>
+            </div>
+            <div class="contact-details__item contact-details__item--wide">
+              <dt>GitHub</dt>
+              <dd>
+                <a href="https://github.com/Gokulsivakumar-14" target="_blank" rel="noopener noreferrer" class="contact-details__link">
+                  github.com/Gokulsivakumar-14
+                </a>
+              </dd>
+            </div>
+            <div class="contact-details__item contact-details__item--wide">
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href="https://www.linkedin.com/in/gokul-s-28762632b" target="_blank" rel="noopener noreferrer" class="contact-details__link">
+                  linkedin.com/in/gokul-s-28762632b
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="contact__actions">
+            <a href="mailto:gokul60714@gmail.com" class="btn btn--primary">
+              <svg class="btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>Email Me</span>
+            </a>
+
+            <a href="https://github.com/Gokulsivakumar-14" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+              <span>GitHub Profile</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/gokul-s-28762632b" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-linkedin-link aria-label="Gokul S LinkedIn profile">
+              <span data-linkedin-label>LinkedIn Profile</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact__form-wrap" data-reveal>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" name="name" class="form-input" placeholder="Enter your name" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Your Email</label>
+              <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" name="message" rows="4" class="form-input form-input--textarea" placeholder="Tell me about your idea or opportunity..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">
+              <span>Open in Email Client</span>
+              <svg class="btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+                <path d="M22 2 11 13"/>
+              </svg>
+            </button>
+
+            <p class="contact-form__note" id="contact-form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- I. FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__tagline">Open to opportunities and ready to grow.</p>
+      <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <span>Back to Top</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
