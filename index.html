@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gokul S. — Computer Science Student &amp; Aspiring Software Developer</title>
   <meta name="description" content="Personal portfolio of Gokul S, a Computer Science and Engineering student at Rajalakshmi Institute of Technology and Software Developer Intern passionate about building practical software solutions.">
   <meta name="author" content="Gokul S">
-  <meta name="theme-color" content="#F0EDE4">
+  <meta name="theme-color" content="#041d1b">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="website">
@@ -73,9 +73,9 @@
           class="theme-toggle"
           id="theme-toggle"
           role="switch"
-          aria-checked="false"
-          aria-label="Switch to dark mode"
-          title="Toggle dark mode"
+          aria-checked="true"
+          aria-label="Switch to light mode"
+          title="Toggle light/dark mode"
         >
           <span class="theme-toggle__track" aria-hidden="true">
             <span class="theme-toggle__text theme-toggle__text--light">LIGHT<br>MODE</span>
@@ -128,7 +128,9 @@
   <main id="main-content">
     <!-- A. HERO SECTION -->
     <section class="hero section" id="home" aria-labelledby="hero-heading">
-      <canvas class="hero__wave-canvas" id="hero-wave-canvas" aria-hidden="true"></canvas>
+      <div class="ghost-fibers-container hero__fibers" id="ghost-fibers" aria-hidden="true">
+        <canvas class="ghost-fibers-canvas" id="ghost-fibers-canvas"></canvas>
+      </div>
       <div class="hero__ambient" aria-hidden="true"></div>
       <div class="container hero__grid hero__grid--centered">
         <div class="hero__content">
@@ -137,9 +139,9 @@
             <span>Currently pursuing B.E. in Computer Science and Engineering at RIT &rsquo;28</span>
           </div>
 
-          <h1 class="hero__title" id="hero-heading">
+          <h1 class="hero__title" id="hero-heading" aria-label="Hi, I&rsquo;m Gokul!!">
             <span class="reveal-mask">
-              <span class="reveal-mask__inner hero-reveal" style="--delay: 0.14s;">Hi, I&rsquo;m <span class="hero__name-accent">Gokul!!</span></span>
+              <span class="reveal-mask__inner hero-reveal elastic-lettering" id="elastic-hero-text" style="--delay: 0.14s;">Hi, I&rsquo;m <span class="hero__name-accent">Gokul!!</span></span>
             </span>
           </h1>
 
@@ -716,10 +718,10 @@
       <!-- Subtle Editorial Marquee -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
-          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
-          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
-          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
-          <span>SOFTWARE DEVELOPMENT &#10022; PROBLEM SOLVING &#10022; INNOVATION &#10022; CONTINUOUS LEARNING &#10022;</span>
+          <span>SOFTWARE DEVELOPMENT <i class="marquee__dot"></i> PROBLEM SOLVING <i class="marquee__dot"></i> INNOVATION <i class="marquee__dot"></i> CONTINUOUS LEARNING <i class="marquee__dot"></i></span>
+          <span>SOFTWARE DEVELOPMENT <i class="marquee__dot"></i> PROBLEM SOLVING <i class="marquee__dot"></i> INNOVATION <i class="marquee__dot"></i> CONTINUOUS LEARNING <i class="marquee__dot"></i></span>
+          <span>SOFTWARE DEVELOPMENT <i class="marquee__dot"></i> PROBLEM SOLVING <i class="marquee__dot"></i> INNOVATION <i class="marquee__dot"></i> CONTINUOUS LEARNING <i class="marquee__dot"></i></span>
+          <span>SOFTWARE DEVELOPMENT <i class="marquee__dot"></i> PROBLEM SOLVING <i class="marquee__dot"></i> INNOVATION <i class="marquee__dot"></i> CONTINUOUS LEARNING <i class="marquee__dot"></i></span>
         </div>
       </div>
 
