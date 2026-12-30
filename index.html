@@ -24,8 +24,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Gantari:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-active');}</script>
 </head>
 <body>
+  <!-- Portfolio Preloader Intro Sequence -->
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+    <div class="intro-backdrop" id="intro-backdrop"></div>
+    <div class="intro-stage" id="intro-stage">
+      <div class="intro-mark" id="intro-mark">
+        <span class="intro-line" id="intro-line"></span>
+        <span class="intro-dot" id="intro-dot"></span>
+      </div>
+      <div class="intro-title" id="intro-title">
+        <span class="intro-word intro-word--left" id="intro-word-left"></span>
+        <span class="intro-word intro-word--right" id="intro-word-right"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Desktop Cursor Ring & Dot (Decorative, Hidden on Touch) -->
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Subtle Floating Atmospheric Particles -->
+  <canvas class="ambient-particles" id="ambient-particles" aria-hidden="true"></canvas>
+
   <!-- Top Scroll Progress Indicator -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
@@ -66,35 +89,8 @@
         </ul>
       </nav>
 
-      <!-- Right Header Controls (Theme Toggle + Mobile Menu Toggle) -->
+      <!-- Right Header Controls (Mobile Menu Toggle) -->
       <div class="nav-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          role="switch"
-          aria-checked="true"
-          aria-label="Switch to light mode"
-          title="Toggle light/dark mode"
-        >
-          <span class="theme-toggle__track" aria-hidden="true">
-            <span class="theme-toggle__text theme-toggle__text--light">LIGHT<br>MODE</span>
-            <span class="theme-toggle__text theme-toggle__text--dark">DARK<br>MODE</span>
-
-            <span class="theme-toggle__thumb">
-              <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="4.2" fill="#B6BCC6"/>
-                <path d="M12 2.5V5.2M12 18.8V21.5M2.5 12H5.2M18.8 12H21.5M5.3 5.3L7.2 7.2M16.8 16.8L18.7 18.7M18.7 5.3L16.8 7.2M7.2 16.8L5.3 18.7" stroke="#B6BCC6" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none">
-                <path d="M14.8 16.2A6.2 6.2 0 0 1 8.8 6.4a6.4 6.4 0 1 0 9.6 8.3 6.1 6.1 0 0 1-3.6 1.5Z" fill="#B5BCC6"/>
-                <path d="M17.2 5.2L17.8 6.8L19.4 7.4L17.8 8L17.2 9.6L16.6 8L15 7.4L16.6 6.8L17.2 5.2Z" fill="#B5BCC6"/>
-                <path d="M13.8 4.4L14.2 5.3L15.1 5.7L14.2 6.1L13.8 7L13.4 6.1L12.5 5.7L13.4 5.3L13.8 4.4Z" fill="#B5BCC6"/>
-              </svg>
-            </span>
-          </span>
-        </button>
-
         <!-- Mobile Menu Toggle -->
         <button
           type="button"
@@ -120,6 +116,17 @@
           <li><a href="#projects" class="mobile-menu__link" data-mobile-link>Projects</a></li>
           <li><a href="#experience" class="mobile-menu__link" data-mobile-link>Experience</a></li>
           <li><a href="#contact" class="mobile-menu__link" data-mobile-link>Contact</a></li>
+          <li>
+            <a
+              href="assets/Gokul_S_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mobile-menu__link mobile-menu__link--resume"
+              data-mobile-link
+            >
+              Resume
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
@@ -190,7 +197,30 @@
               </svg>
               <span>LinkedIn</span>
             </a>
+
+            <a
+              href="assets/Gokul_S_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="View Gokul S Resume PDF"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Resume</span>
+            </a>
           </div>
+
+          <a href="#about" class="hero__scroll-cue hero-reveal" style="--delay: 0.64s;" aria-label="Scroll down to About section">
+            <span class="scroll-mouse" aria-hidden="true">
+              <span class="scroll-mouse__wheel"></span>
+            </span>
+            <span class="hero__scroll-text">Scroll to explore</span>
+          </a>
         </div>
       </div>
     </section>
@@ -777,6 +807,16 @@
               <span>Email Me</span>
             </a>
 
+            <a href="assets/Gokul_S_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" aria-label="View Gokul S Resume PDF">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Resume</span>
+            </a>
+
             <a href="https://github.com/Gokulsivakumar-14" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
               <span>GitHub Profile</span>
             </a>
@@ -836,5 +876,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
+  <script src="intro.js" defer></script>
+  <script src="motion-effects.js" defer></script>
 </body>
 </html>

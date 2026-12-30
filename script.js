@@ -33,7 +33,7 @@ const PORTFOLIO_CONFIG = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  initThemeToggle();
+  document.documentElement.setAttribute('data-theme', 'dark');
   initScrollHeaderAndProgress();
   initMobileMenu();
   initActiveSectionObserver();
@@ -45,33 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initElasticLettering();
   initGhostFibers();
 });
-
-/**
- * Always initializes in Dark Mode on page load, while allowing manual Light/Dark switching.
- */
-function initThemeToggle() {
-  const toggleBtn = document.getElementById('theme-toggle');
-  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  if (!toggleBtn) return;
-
-  const applyTheme = (theme) => {
-    const isDark = theme === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    toggleBtn.setAttribute('aria-checked', String(isDark));
-    toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#041d1b' : '#f0ede4');
-    }
-  };
-
-  applyTheme('dark');
-
-  toggleBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-  });
-}
 
 /**
  * Splits the About editorial statement into staggered word spans for smooth scroll reveal.
@@ -1274,7 +1247,7 @@ void main() {
     mouseStrength: 1,
     pulseOnClick: true,
     intro: false,
-    lightMode: document.documentElement.getAttribute('data-theme') !== 'dark',
+    lightMode: false,
     paused: false,
   });
 
@@ -1663,17 +1636,6 @@ void main() {
       }
     });
     intersection.observe(container);
-  }
-
-  if ('MutationObserver' in window) {
-    const themeObserver = new MutationObserver(() => {
-      if (!raf) render();
-      wake();
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
   }
 
   window.addEventListener('pointermove', onPointerMove, { passive: true });
